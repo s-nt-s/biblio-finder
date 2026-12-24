@@ -7,7 +7,6 @@ from functools import cache
 
 import requests
 from json.decoder import JSONDecodeError
-from typing import Optional, Callable, Any
 from core.util import parse_obj
 
 

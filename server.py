@@ -1,13 +1,13 @@
 """Production WSGI server for book searches."""
 
 import logging
-import os
 
 from core.finder import Finder
 from core.model import BookQuery
-from core.server import Server, ServerException
+from tiny_server.server import Server, ServerException
 from http import HTTPStatus
-from core.epublibre import EpubLibre
+from os import environ
+
 import sys
 
 
@@ -18,7 +18,7 @@ logging.basicConfig(level=logging.INFO)
 def get_tuple(name: str) -> tuple[str, ...]:
     return tuple(
         url.strip()
-        for url in os.environ.get(name, "").split()
+        for url in environ.get(name, "").split()
         if url.strip()
     )
 
@@ -31,7 +31,12 @@ F = Finder(
 
 
 @S.route("/search")
-def search(title: str = None, author: str = None, lang: str = None, format: str = None):
+def search(
+    title: str = None,
+    author: str = None,
+    lang: str = None,
+    format: str = None
+):
     if title is None and author is None:
         raise ServerException(
             HTTPStatus.FORBIDDEN,
