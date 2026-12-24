@@ -17,9 +17,9 @@ logging.basicConfig(level=logging.INFO)
 
 def get_tuple(name: str) -> tuple[str, ...]:
     return tuple(
-        url.strip()
-        for url in environ.get(name, "").split()
-        if url.strip()
+        i for i in
+        map(str.strip, environ.get(name, "").split())
+        if i
     )
 
 
